@@ -1,4 +1,8 @@
 com/example/ResourceUtils.class
-com/example/ImageCopyDemo.class
 com/example/ResourcesDemo.class
+com/example/WindowsResourceTest.class
+com/example/ForceResourcesCopyUtils.class
+com/example/SimpleWindowsTest.class
 com/example/ImageCopyUtils.class
+com/example/ImageCopyDemo.class
+com/example/WindowsImageCopyUtils.class
