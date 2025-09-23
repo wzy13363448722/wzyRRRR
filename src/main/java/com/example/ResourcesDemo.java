@@ -156,10 +156,23 @@ public class ResourcesDemo {
             String resourceFolder = "source@2x";
             String targetFolder = "targetFiles/tmp";
             
-            // 列出图片文件
-            System.out.println("正在复制 " + resourceFolder + " 中的图片到 " + targetFolder + "...");
-            ImageCopyUtils.copyImagesFromResources(resourceFolder, targetFolder);
-            System.out.println("图片复制完成！");
+            // 使用智能复制方法，自动选择最佳策略
+            System.out.println("使用智能复制方法...");
+            int copiedCount = ImageCopyUtils.smartCopyImages(resourceFolder, targetFolder);
+            System.out.println("智能复制完成，共复制 " + copiedCount + " 个文件！");
+            
+            // 演示Windows优化方法
+            System.out.println("\n演示Windows优化复制方法...");
+            int windowsCopiedCount = ImageCopyUtils.copyImagesWithWindowsOptimization(resourceFolder, targetFolder + "_windows");
+            System.out.println("Windows优化复制完成，共复制 " + windowsCopiedCount + " 个文件！");
+            
+            // 演示资源验证
+            System.out.println("\n验证资源文件存在性...");
+            String[] testFiles = {"source@2x/sample1.png", "source@2x/sample2.jpg", "source@2x/icon@2x.png"};
+            for (String file : testFiles) {
+                boolean exists = ImageCopyUtils.verifyResourceExists(file);
+                System.out.println(file + " -> " + (exists ? "存在" : "不存在"));
+            }
             
         } catch (Exception e) {
             System.err.println("图片复制失败: " + e.getMessage());
