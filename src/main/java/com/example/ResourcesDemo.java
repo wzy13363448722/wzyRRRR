@@ -29,6 +29,9 @@ public class ResourcesDemo {
         // 演示5：展示错误的读取方式
         demonstrateIncorrectWay();
         
+        // 演示6：图片复制功能
+        demonstrateImageCopy();
+        
         System.out.println("\n=== 演示完成 ===");
         System.out.println("这些方法在jar包中也能正常工作！");
     }
@@ -138,6 +141,28 @@ public class ResourcesDemo {
             System.out.println(content);
         } catch (Exception e) {
             System.out.println("错误方式读取失败（这是预期的）: " + e.getMessage());
+        }
+        System.out.println();
+    }
+
+    /**
+     * 演示图片复制功能
+     */
+    private static void demonstrateImageCopy() {
+        System.out.println("6. 图片复制功能演示:");
+        System.out.println("----------------------------------------");
+        
+        try {
+            String resourceFolder = "source@2x";
+            String targetFolder = "targetFiles/tmp";
+            
+            // 列出图片文件
+            System.out.println("正在复制 " + resourceFolder + " 中的图片到 " + targetFolder + "...");
+            ImageCopyUtils.copyImagesFromResources(resourceFolder, targetFolder);
+            System.out.println("图片复制完成！");
+            
+        } catch (Exception e) {
+            System.err.println("图片复制失败: " + e.getMessage());
         }
         System.out.println();
     }
