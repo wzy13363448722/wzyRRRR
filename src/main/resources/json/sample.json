@@ -1,0 +1,12 @@
+{
+  "name": "示例JSON文件",
+  "description": "这个文件在resources/json目录下",
+  "data": {
+    "items": [
+      {"id": 1, "name": "项目1"},
+      {"id": 2, "name": "项目2"},
+      {"id": 3, "name": "项目3"}
+    ]
+  },
+  "timestamp": "2025-09-23T10:00:00Z"
+}
