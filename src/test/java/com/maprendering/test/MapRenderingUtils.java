@@ -1,20 +1,22 @@
+package com.maprendering.test;
+
+import com.maprendering.calculator.SpatialCalculator;
+import com.maprendering.converter.CoordinateConverter;
+import com.maprendering.model.*;
+import com.maprendering.optimizer.RenderingOptimizer;
+import com.maprendering.utils.TileUtils;
 import org.apache.spark.SparkConf;
 import org.apache.spark.api.java.JavaRDD;
 import org.apache.spark.api.java.JavaSparkContext;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 import org.apache.spark.sql.SparkSession;
-import org.apache.spark.sql.functions;
-import scala.Tuple2;
 
 import java.util.*;
-import java.util.stream.Collectors;
-
-// 移除静态导入，直接使用类名
 
 /**
- * 地图渲染相关的工具类
- * 提供坐标转换、空间计算、渲染优化等实用功能
+ * 地图渲染相关的工具类测试
+ * 提供坐标转换、空间计算、渲染优化等实用功能的测试
  */
 public class MapRenderingUtils {
     

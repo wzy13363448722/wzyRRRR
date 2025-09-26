@@ -1,3 +1,7 @@
+package com.maprendering.test;
+
+import com.maprendering.calculator.SpatialCalculator;
+import com.maprendering.model.*;
 import org.apache.spark.SparkConf;
 import org.apache.spark.api.java.JavaRDD;
 import org.apache.spark.api.java.JavaSparkContext;
@@ -11,8 +15,6 @@ import scala.Tuple2;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
-// 移除静态导入，直接使用类名
 
 /**
  * 道路构建相关的Spark测试用例
@@ -60,7 +62,7 @@ public class RoadConstructionTestCases {
             List<Coordinate> coordinates = generateRoadCoordinates(cityCode, random);
             
             // 计算道路长度
-            double length = calculateRoadLength(coordinates);
+            double length = SpatialCalculator.calculateRoadLength(coordinates);
             
             // 根据道路类型设置车道数
             int laneCount = getLaneCountByRoadType(roadType, random);
@@ -349,27 +351,6 @@ public class RoadConstructionTestCases {
         }
         
         return coordinates;
-    }
-    
-    /**
-     * 计算道路长度（简化版本，实际应该基于坐标计算）
-     */
-    private double calculateRoadLength(List<Coordinate> coordinates) {
-        if (coordinates.size() < 2) return 0.0;
-        
-        double totalLength = 0.0;
-        for (int i = 1; i < coordinates.size(); i++) {
-            Coordinate prev = coordinates.get(i - 1);
-            Coordinate curr = coordinates.get(i);
-            
-            // 简化的距离计算（实际应该使用Haversine公式）
-            double dx = curr.getLongitude() - prev.getLongitude();
-            double dy = curr.getLatitude() - prev.getLatitude();
-            double distance = Math.sqrt(dx * dx + dy * dy) * 111000; // 粗略转换为米
-            totalLength += distance;
-        }
-        
-        return totalLength;
     }
     
     /**

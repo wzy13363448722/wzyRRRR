@@ -1,3 +1,9 @@
+package com.maprendering.optimizer;
+
+import com.maprendering.calculator.SpatialCalculator;
+import com.maprendering.model.BoundingBox;
+import com.maprendering.model.Coordinate;
+import com.maprendering.model.Road;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 

@@ -13,33 +13,43 @@
 ## 项目结构
 
 ```
-├── Road.java                       # 道路基础信息类
-├── Coordinate.java                 # 坐标点信息类
-├── RoadType.java                   # 道路类型枚举
-├── RoadStyle.java                  # 道路样式配置类
-├── LineStyle.java                  # 线条样式枚举
-├── CoordinateConverter.java        # 坐标转换工具类
-├── SpatialCalculator.java          # 空间计算工具类
-├── BoundingBox.java                # 边界框类
-├── TileCoordinate.java             # 瓦片坐标类
-├── TileUtils.java                  # 瓦片工具类
-├── RenderingOptimizer.java         # 渲染优化工具类
-├── RoadConstructionTestCases.java  # 道路构建测试用例
-├── RoadStyleTestCases.java         # 道路样式设置测试用例
-├── MapRenderingUtils.java          # 地图渲染工具类
-├── ComprehensiveMapRenderingTests.java # 综合测试用例
+src/
+├── main/java/com/maprendering/
+│   ├── model/                      # 数据模型包
+│   │   ├── Road.java              # 道路基础信息类
+│   │   ├── Coordinate.java        # 坐标点信息类
+│   │   ├── RoadType.java          # 道路类型枚举
+│   │   ├── RoadStyle.java         # 道路样式配置类
+│   │   ├── LineStyle.java         # 线条样式枚举
+│   │   ├── BoundingBox.java       # 边界框类
+│   │   └── TileCoordinate.java    # 瓦片坐标类
+│   ├── converter/                  # 坐标转换包
+│   │   └── CoordinateConverter.java # 坐标转换工具类
+│   ├── calculator/                 # 空间计算包
+│   │   └── SpatialCalculator.java # 空间计算工具类
+│   ├── optimizer/                  # 渲染优化包
+│   │   └── RenderingOptimizer.java # 渲染优化工具类
+│   └── utils/                      # 通用工具包
+│       └── TileUtils.java         # 瓦片工具类
+├── test/java/com/maprendering/test/ # 测试用例包
+│   ├── RoadConstructionTestCases.java # 道路构建测试用例
+│   ├── RoadStyleTestCases.java    # 道路样式设置测试用例
+│   ├── MapRenderingUtils.java     # 地图渲染工具类测试
+│   └── ComprehensiveMapRenderingTests.java # 综合测试用例
 ├── pom.xml                         # Maven配置文件
 └── README.md                       # 项目说明文档
 ```
 
 ## 功能特性
 
-### 1. 道路数据模型
+### 1. 数据模型包 (com.maprendering.model)
 - **Road.java**: 道路基础信息，包含ID、名称、类型、坐标、长度等
 - **RoadStyle.java**: 道路样式配置，包含线宽、颜色、透明度等
 - **Coordinate.java**: 坐标点信息，支持经纬度和海拔
 - **RoadType.java**: 道路类型定义（高速公路、国道、省道等）
 - **LineStyle.java**: 线条样式枚举（实线、虚线、点线等）
+- **BoundingBox.java**: 边界框类，用于表示地理区域范围
+- **TileCoordinate.java**: 瓦片坐标类，用于地图瓦片坐标表示
 
 ### 2. 道路构建测试用例 (RoadConstructionTestCases.java)
 - 模拟道路数据生成
@@ -56,13 +66,11 @@
 - 样式冲突检测和解决
 - 多层级样式渲染测试
 
-### 4. 地图渲染工具类
-- **CoordinateConverter.java**: 支持WGS84、GCJ02、BD09坐标系转换
-- **SpatialCalculator.java**: 距离计算、面积计算、空间关系判断
-- **RenderingOptimizer.java**: LOD管理、视锥剔除、批处理
-- **TileUtils.java**: 瓦片坐标计算、瓦片生成
-- **BoundingBox.java**: 边界框计算和管理
-- **TileCoordinate.java**: 瓦片坐标表示
+### 4. 工具类包
+- **com.maprendering.converter.CoordinateConverter**: 支持WGS84、GCJ02、BD09坐标系转换
+- **com.maprendering.calculator.SpatialCalculator**: 距离计算、面积计算、空间关系判断
+- **com.maprendering.optimizer.RenderingOptimizer**: LOD管理、视锥剔除、批处理
+- **com.maprendering.utils.TileUtils**: 瓦片坐标计算、瓦片生成
 
 ### 5. 综合测试用例 (ComprehensiveMapRenderingTests.java)
 - 大规模城市道路网络构建
@@ -131,12 +139,17 @@ Dataset<Row> styledRoads = styleTests.matchRoadsWithStyles(roadData, styleData);
 
 ### 坐标转换
 ```java
+import com.maprendering.model.Coordinate;
+import com.maprendering.converter.CoordinateConverter;
+
 Coordinate wgs84 = new Coordinate(116.4074, 39.9042);
 Coordinate gcj02 = CoordinateConverter.wgs84ToGcj02(wgs84);
 ```
 
 ### 空间计算
 ```java
+import com.maprendering.calculator.SpatialCalculator;
+
 double distance = SpatialCalculator.calculateDistance(point1, point2);
 double area = SpatialCalculator.calculatePolygonArea(coordinates);
 ```

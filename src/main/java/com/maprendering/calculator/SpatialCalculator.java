@@ -1,3 +1,8 @@
+package com.maprendering.calculator;
+
+import com.maprendering.model.BoundingBox;
+import com.maprendering.model.Coordinate;
+
 import java.util.List;
 
 /**

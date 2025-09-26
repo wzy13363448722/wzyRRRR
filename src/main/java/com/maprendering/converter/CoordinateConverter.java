@@ -1,3 +1,7 @@
+package com.maprendering.converter;
+
+import com.maprendering.model.Coordinate;
+
 /**
  * 坐标转换工具类
  * 支持WGS84、GCJ02、BD09等坐标系之间的转换

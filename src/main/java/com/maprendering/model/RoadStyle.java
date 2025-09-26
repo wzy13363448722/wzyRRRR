@@ -1,3 +1,5 @@
+package com.maprendering.model;
+
 import java.io.Serializable;
 
 /**

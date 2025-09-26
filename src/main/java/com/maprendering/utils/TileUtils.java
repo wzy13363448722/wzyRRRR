@@ -1,3 +1,9 @@
+package com.maprendering.utils;
+
+import com.maprendering.model.BoundingBox;
+import com.maprendering.model.Coordinate;
+import com.maprendering.model.TileCoordinate;
+
 /**
  * 地图瓦片工具类
  * 提供瓦片坐标计算、瓦片生成等功能
