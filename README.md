@@ -1,111 +1,199 @@
-# Java Resources 文件读取演示
+# 地图渲染测试用例项目
 
-这个项目演示了如何在Java项目中正确读取`resources`目录下的文件，特别是在打jar包后如何确保文件能够正确读取。
+这是一个基于Apache Spark的地图渲染相关测试用例项目，专门用于数据侧的地图渲染业务开发和测试。
 
-## 问题背景
+## 项目概述
 
-在Java开发中，经常需要读取`src/main/resources`目录下的配置文件、数据文件等。在开发环境中，这些文件位于文件系统中，可以直接访问。但是当项目打包成jar文件后，这些资源文件被包含在jar包内部，不能再用普通的文件读取方式访问。
+本项目提供了完整的地图渲染测试框架，包含：
+- 道路数据模型定义
+- 道路构建和样式设置测试用例
+- 地图渲染工具类
+- 复杂场景的综合测试
 
 ## 项目结构
 
 ```
-resources-demo/
-├── pom.xml
-├── build.sh                          # 构建脚本
-├── run.sh                            # 运行脚本
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/
-│       │       └── example/
-│       │           ├── ResourceUtils.java      # 资源文件读取工具类
-│       │           └── ResourcesDemo.java      # 演示主类
-│       └── resources/
-│           ├── config.properties               # 配置文件
-│           ├── data.txt                       # 文本文件
-│           └── json/
-│               └── sample.json                # JSON文件
-└── README.md
+├── RoadDataModel.java              # 道路数据模型类
+├── RoadConstructionTestCases.java  # 道路构建测试用例
+├── RoadStyleTestCases.java         # 道路样式设置测试用例
+├── MapRenderingUtils.java          # 地图渲染工具类
+├── ComprehensiveMapRenderingTests.java # 综合测试用例
+├── pom.xml                         # Maven配置文件
+└── README.md                       # 项目说明文档
 ```
 
-## 核心解决方案
+## 功能特性
 
-### 1. 推荐方法：使用ClassLoader.getResourceAsStream()
+### 1. 道路数据模型 (RoadDataModel.java)
+- **Road类**: 道路基础信息，包含ID、名称、类型、坐标、长度等
+- **RoadStyle类**: 道路样式配置，包含线宽、颜色、透明度等
+- **Coordinate类**: 坐标点信息，支持经纬度和海拔
+- **RoadType枚举**: 道路类型定义（高速公路、国道、省道等）
 
-```java
-ClassLoader classLoader = ResourceUtils.class.getClassLoader();
-try (InputStream inputStream = classLoader.getResourceAsStream("data.txt")) {
-    // 读取文件内容
-}
-```
+### 2. 道路构建测试用例 (RoadConstructionTestCases.java)
+- 模拟道路数据生成
+- 道路数据质量检查和清洗
+- 按城市和道路类型分组统计
+- 道路网络连通性分析
+- 道路性能优化测试
 
-### 2. 推荐方法：使用Class.getResourceAsStream()
+### 3. 道路样式设置测试用例 (RoadStyleTestCases.java)
+- 道路样式配置生成
+- 道路与样式匹配测试
+- 动态样式调整测试
+- 样式性能优化测试
+- 样式冲突检测和解决
+- 多层级样式渲染测试
 
-```java
-try (InputStream inputStream = ResourceUtils.class.getResourceAsStream("/data.txt")) {
-    // 注意路径需要以"/"开头
-}
-```
+### 4. 地图渲染工具类 (MapRenderingUtils.java)
+- **坐标转换**: 支持WGS84、GCJ02、BD09坐标系转换
+- **空间计算**: 距离计算、面积计算、空间关系判断
+- **渲染优化**: LOD管理、视锥剔除、批处理
+- **瓦片系统**: 瓦片坐标计算、瓦片生成
 
-### 3. 错误方法（不要使用）
+### 5. 综合测试用例 (ComprehensiveMapRenderingTests.java)
+- 大规模城市道路网络构建
+- 多层级地图渲染性能测试
+- 道路网络拓扑分析
+- 大数据量压力测试
+- 内存优化和缓存策略测试
 
-```java
-// 这种方法在jar包中会失败！
-Path path = Paths.get("src/main/resources/data.txt");
-String content = Files.readString(path);
-```
+## 技术栈
 
-## 关键要点
+- **Java 1.8**: 主要开发语言
+- **Apache Spark 2.4.8**: 大数据处理框架
+- **Maven**: 项目构建工具
+- **JUnit**: 单元测试框架
 
-1. **使用ClassLoader或Class的getResourceAsStream()方法**：这是最可靠的方式
-2. **资源路径不包含"src/main/resources"前缀**：直接使用相对于resources目录的路径
-3. **处理InputStream**：资源以流的形式访问，需要正确关闭
-4. **路径分隔符**：始终使用"/"，即使在Windows系统上
-5. **Class.getResourceAsStream()需要绝对路径**：路径以"/"开头
+## 环境要求
 
-## 构建和运行
+- JDK 1.8+
+- Maven 3.6+
+- Apache Spark 2.4.8
+- 内存: 建议8GB+
 
-### 构建项目
+## 快速开始
+
+### 1. 克隆项目
 ```bash
-./build.sh
+git clone <repository-url>
+cd map-rendering-tests
 ```
 
-### 运行演示
+### 2. 编译项目
 ```bash
-./run.sh
+mvn clean compile
 ```
 
-或者直接运行：
+### 3. 运行测试
 ```bash
-java -jar target/resources-demo-1.0-SNAPSHOT-shaded.jar
+# 运行所有测试
+mvn test
+
+# 运行特定测试类
+mvn test -Dtest=RoadConstructionTestCases
+mvn test -Dtest=RoadStyleTestCases
+mvn test -Dtest=ComprehensiveMapRenderingTests
 ```
 
-## 演示内容
+### 4. 打包项目
+```bash
+mvn clean package
+```
 
-运行程序将演示：
+## 使用示例
 
-1. 读取普通文本文件
-2. 读取Properties配置文件
-3. 读取JSON文件
-4. 检查资源文件是否存在
-5. 展示错误的读取方式
+### 生成道路数据
+```java
+RoadConstructionTestCases roadTests = new RoadConstructionTestCases();
+Dataset<Row> roadData = roadTests.generateMockRoadData(1000);
+```
 
-## Maven配置要点
+### 应用道路样式
+```java
+RoadStyleTestCases styleTests = new RoadStyleTestCases();
+Dataset<Row> styleData = styleTests.generateRoadStyleConfigurations();
+Dataset<Row> styledRoads = styleTests.matchRoadsWithStyles(roadData, styleData);
+```
 
-1. **Maven Shade Plugin**：用于创建包含所有依赖的可执行jar
-2. **资源配置**：确保resources目录下的文件被正确包含
-3. **主类配置**：在Manifest中指定主类
+### 坐标转换
+```java
+Coordinate wgs84 = new Coordinate(116.4074, 39.9042);
+Coordinate gcj02 = MapRenderingUtils.CoordinateConverter.wgs84ToGcj02(wgs84);
+```
 
-## 适用场景
+### 空间计算
+```java
+double distance = MapRenderingUtils.SpatialCalculator.calculateDistance(point1, point2);
+double area = MapRenderingUtils.SpatialCalculator.calculatePolygonArea(coordinates);
+```
 
-- 读取配置文件（.properties, .yml, .json等）
-- 读取数据文件（.txt, .csv, .xml等）
-- 读取模板文件
-- 读取静态资源文件
+## 性能优化
+
+### 1. Spark配置优化
+```java
+SparkConf conf = new SparkConf()
+    .set("spark.sql.adaptive.enabled", "true")
+    .set("spark.sql.adaptive.coalescePartitions.enabled", "true")
+    .set("spark.sql.adaptive.skewJoin.enabled", "true");
+```
+
+### 2. 内存管理
+- 使用Kryo序列化器
+- 合理设置executor内存
+- 启用动态分区合并
+
+### 3. 缓存策略
+- 对频繁使用的DataFrame进行缓存
+- 根据数据访问模式选择合适的存储级别
+
+## 测试数据
+
+项目包含多种测试数据生成方法：
+- 模拟城市道路网络
+- 不同道路类型的样式配置
+- 大规模压力测试数据
+- 多城市道路网络数据
+
+## 扩展开发
+
+### 添加新的道路类型
+1. 在`RoadType`枚举中添加新类型
+2. 更新样式配置生成逻辑
+3. 添加对应的测试用例
+
+### 添加新的坐标系统
+1. 在`CoordinateConverter`类中添加转换方法
+2. 更新坐标转换测试用例
+
+### 添加新的渲染优化策略
+1. 在`RenderingOptimizer`类中添加新方法
+2. 更新性能测试用例
 
 ## 注意事项
 
-1. 资源文件在jar包中是只读的，不能修改
-2. 如果需要修改配置，考虑将配置文件放在jar包外部
-3. 大文件建议放在外部，避免jar包过大
-4. 路径区分大小写，注意文件名的准确性
+1. **内存使用**: 大规模数据处理时注意内存使用情况
+2. **数据质量**: 确保输入数据的完整性和有效性
+3. **性能监控**: 定期监控处理性能和资源使用情况
+4. **错误处理**: 添加适当的异常处理和错误恢复机制
+
+## 贡献指南
+
+1. Fork项目
+2. 创建功能分支
+3. 提交更改
+4. 创建Pull Request
+
+## 许可证
+
+本项目采用MIT许可证，详见LICENSE文件。
+
+## 联系方式
+
+如有问题或建议，请通过以下方式联系：
+- 邮箱: [your-email@example.com]
+- 项目Issues: [GitHub Issues链接]
+
+---
+
+**注意**: 本项目仅用于测试和学习目的，生产环境使用前请进行充分测试和优化。
