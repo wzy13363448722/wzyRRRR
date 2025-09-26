@@ -10,7 +10,7 @@ import scala.Tuple2;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static RoadDataModel.*;
+// 移除静态导入，直接使用类名
 
 /**
  * 道路样式设置相关的Spark测试用例

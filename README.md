@@ -13,7 +13,17 @@
 ## 项目结构
 
 ```
-├── RoadDataModel.java              # 道路数据模型类
+├── Road.java                       # 道路基础信息类
+├── Coordinate.java                 # 坐标点信息类
+├── RoadType.java                   # 道路类型枚举
+├── RoadStyle.java                  # 道路样式配置类
+├── LineStyle.java                  # 线条样式枚举
+├── CoordinateConverter.java        # 坐标转换工具类
+├── SpatialCalculator.java          # 空间计算工具类
+├── BoundingBox.java                # 边界框类
+├── TileCoordinate.java             # 瓦片坐标类
+├── TileUtils.java                  # 瓦片工具类
+├── RenderingOptimizer.java         # 渲染优化工具类
 ├── RoadConstructionTestCases.java  # 道路构建测试用例
 ├── RoadStyleTestCases.java         # 道路样式设置测试用例
 ├── MapRenderingUtils.java          # 地图渲染工具类
@@ -24,11 +34,12 @@
 
 ## 功能特性
 
-### 1. 道路数据模型 (RoadDataModel.java)
-- **Road类**: 道路基础信息，包含ID、名称、类型、坐标、长度等
-- **RoadStyle类**: 道路样式配置，包含线宽、颜色、透明度等
-- **Coordinate类**: 坐标点信息，支持经纬度和海拔
-- **RoadType枚举**: 道路类型定义（高速公路、国道、省道等）
+### 1. 道路数据模型
+- **Road.java**: 道路基础信息，包含ID、名称、类型、坐标、长度等
+- **RoadStyle.java**: 道路样式配置，包含线宽、颜色、透明度等
+- **Coordinate.java**: 坐标点信息，支持经纬度和海拔
+- **RoadType.java**: 道路类型定义（高速公路、国道、省道等）
+- **LineStyle.java**: 线条样式枚举（实线、虚线、点线等）
 
 ### 2. 道路构建测试用例 (RoadConstructionTestCases.java)
 - 模拟道路数据生成
@@ -45,11 +56,13 @@
 - 样式冲突检测和解决
 - 多层级样式渲染测试
 
-### 4. 地图渲染工具类 (MapRenderingUtils.java)
-- **坐标转换**: 支持WGS84、GCJ02、BD09坐标系转换
-- **空间计算**: 距离计算、面积计算、空间关系判断
-- **渲染优化**: LOD管理、视锥剔除、批处理
-- **瓦片系统**: 瓦片坐标计算、瓦片生成
+### 4. 地图渲染工具类
+- **CoordinateConverter.java**: 支持WGS84、GCJ02、BD09坐标系转换
+- **SpatialCalculator.java**: 距离计算、面积计算、空间关系判断
+- **RenderingOptimizer.java**: LOD管理、视锥剔除、批处理
+- **TileUtils.java**: 瓦片坐标计算、瓦片生成
+- **BoundingBox.java**: 边界框计算和管理
+- **TileCoordinate.java**: 瓦片坐标表示
 
 ### 5. 综合测试用例 (ComprehensiveMapRenderingTests.java)
 - 大规模城市道路网络构建
@@ -119,13 +132,13 @@ Dataset<Row> styledRoads = styleTests.matchRoadsWithStyles(roadData, styleData);
 ### 坐标转换
 ```java
 Coordinate wgs84 = new Coordinate(116.4074, 39.9042);
-Coordinate gcj02 = MapRenderingUtils.CoordinateConverter.wgs84ToGcj02(wgs84);
+Coordinate gcj02 = CoordinateConverter.wgs84ToGcj02(wgs84);
 ```
 
 ### 空间计算
 ```java
-double distance = MapRenderingUtils.SpatialCalculator.calculateDistance(point1, point2);
-double area = MapRenderingUtils.SpatialCalculator.calculatePolygonArea(coordinates);
+double distance = SpatialCalculator.calculateDistance(point1, point2);
+double area = SpatialCalculator.calculatePolygonArea(coordinates);
 ```
 
 ## 性能优化

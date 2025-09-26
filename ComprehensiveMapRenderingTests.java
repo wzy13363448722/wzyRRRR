@@ -9,7 +9,7 @@ import org.apache.spark.sql.functions;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static RoadDataModel.*;
+// 移除静态导入，直接使用类名
 
 /**
  * 复杂场景的综合测试用例
